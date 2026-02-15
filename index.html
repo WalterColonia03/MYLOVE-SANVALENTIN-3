@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Para Ti, Mi Osita ❤️</title>
+  <meta name="description" content="Una carta de amor especial para San Valentín 2026">
+  <meta name="theme-color" content="#ee9ca7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <style>
+    /* ==============================
+       RESET & ROOT
+    ============================== */
+    :root {
+      --rosa-soft: #ffdde1;
+      --rosa-deep: #ee9ca7;
+      --rojo: #d6334d;
+      --rojo-dark: #b52a40;
+      --crema: #fdfbf7;
+      --dorado: #d4af37;
+      --dorado-claro: #e8c860;
+      --gris: #2c2c2c;
+      --sobre-body: #c9956b;
+      --sobre-flap: #b8845e;
+      --sobre-inner: #e8d5b7;
+      --sobre-shadow: rgba(120, 70, 30, 0.25);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      overflow: hidden;
+      width: 100vw;
+      height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    /* ==============================
+       PETAL RAIN CANVAS (Global BG)
+    ============================== */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ==============================
+       SCENE 1: THE ENVELOPE
+    ============================== */
+    #scene1 {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      background: radial-gradient(ellipse at 30% 20%, #ffdde1 0%, #ee9ca7 55%, #e8849a 100%);
+      overflow: hidden;
+    }
+
+    /* Noise texture overlay */
+    #scene1::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.045;
+      pointer-events: none;
+      z-index: 0;
+      mix-blend-mode: overlay;
+    }
+
+    /* Soft light spots */
+    #scene1::after {
+      content: '';
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      top: -10%;
+      left: -10%;
+      background:
+        radial-gradient(ellipse at 25% 30%, rgba(255, 255, 255, 0.18) 0%, transparent 50%),
+        radial-gradient(ellipse at 75% 70%, rgba(255, 200, 200, 0.12) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .scene1-content {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(1rem, 3dvh, 2rem);
+    }
+
+    /* -- Question Text -- */
+    .question-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.6rem, 5vw, 3.2rem);
+      color: #fff;
+      text-shadow: 0 2px 15px rgba(180, 40, 60, 0.35), 0 0 30px rgba(255, 255, 255, 0.15);
+      text-align: center;
+      line-height: 1.35;
+      max-width: 90vw;
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+
+    /* ==============================
+       CSS 3D ENVELOPE
+    ============================== */
+    .envelope-wrapper {
+      perspective: 900px;
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+
+    .envelope {
+      position: relative;
+      width: clamp(14rem, 42vw, 22rem);
+      height: clamp(9.5rem, 28vw, 15rem);
+      animation: envelopeFloat 4s ease-in-out infinite;
+      cursor: default;
+    }
+
+    @keyframes envelopeFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-0.5deg);
+      }
+
+      50% {
+        transform: translateY(-0.6rem) rotate(0.5deg);
+      }
+    }
+
+    /* Envelope body */
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(170deg, #dbb78a 0%, var(--sobre-body) 40%, #b8845e 100%);
+      border-radius: 0.3rem;
+      box-shadow: 0 8px 30px var(--sobre-shadow), 0 2px 8px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    /* Envelope inner visible behind flap */
+    .envelope-body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55%;
+      background: var(--sobre-inner);
+      clip-path: polygon(0 0, 50% 60%, 100% 0);
+    }
+
+    /* Side shadows inside envelope */
+    .envelope-body::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(0, 0, 0, 0.06) 0%, transparent 8%, transparent 92%, rgba(0, 0, 0, 0.06) 100%);
+      pointer-events: none;
+    }
+
+    /* Flap (the triangular lid) */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 52%;
+      background: linear-gradient(180deg, var(--sobre-flap) 0%, #c9956b 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Wax seal */
+    .wax-seal {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(2rem, 6vw, 3rem);
+      height: clamp(2rem, 6vw, 3rem);
+      background: radial-gradient(circle at 35% 35%, #e84060, var(--rojo), var(--rojo-dark));
+      border-radius: 50%;
+      z-index: 5;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+    }
+
+    /* Small letter peeking out */
+    .envelope-letter-peek {
+      position: absolute;
+      bottom: 10%;
+      left: 12%;
+      right: 12%;
+      height: 70%;
+      background: var(--crema);
+      border-radius: 0.15rem;
+      z-index: 1;
+      box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.08);
+      transform: translateY(0);
+    }
+
+    .envelope-letter-peek::before {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: 12%;
+      right: 12%;
+      height: 4px;
+      background: repeating-linear-gradient(0deg,
+          #d4af3733 0px, #d4af3733 1px,
+          transparent 1px, transparent 8px);
+      background-size: 100% 8px;
+      height: 50%;
+      opacity: 0.4;
+    }
+
+    /* ==============================
+       HEART-SHAPED BUTTONS
+    ============================== */
+    .hearts-btn-group {
+      display: flex;
+      gap: clamp(1.5rem, 5vw, 3rem);
+      align-items: center;
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+
+    .heart-btn {
+      position: relative;
+      cursor: pointer;
+      border: none;
+      background: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .heart-btn svg {
+      width: clamp(5.5rem, 16vw, 9rem);
+      height: clamp(5rem, 14.5vw, 8.2rem);
+      filter: drop-shadow(0 4px 12px rgba(214, 51, 77, 0.35));
+      transition: filter 0.3s ease;
+    }
+
+    .heart-btn:hover svg {
+      filter: drop-shadow(0 6px 20px rgba(214, 51, 77, 0.55));
+    }
+
+    .heart-btn .heart-fill {
+      fill: url(#heartGrad);
+      transition: fill 0.3s ease;
+    }
+
+    .heart-btn:hover .heart-fill {
+      fill: url(#heartGradHover);
+    }
+
+    /* Heart text */
+    .heart-btn-text {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.55rem, 1.6vw, 0.85rem);
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    /* Heartbeat animation */
+    .heart-btn svg {
+      animation: heartbeat 1.3s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      14% {
+        transform: scale(1.06);
+      }
+
+      28% {
+        transform: scale(1);
+      }
+
+      42% {
+        transform: scale(1.04);
+      }
+
+      56% {
+        transform: scale(1);
+      }
+    }
+
+    .heart-btn:hover svg {
+      animation: heartbeatFast 0.6s ease-in-out infinite;
+    }
+
+    @keyframes heartbeatFast {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      25% {
+        transform: scale(1.1);
+      }
+
+      50% {
+        transform: scale(0.97);
+      }
+
+      75% {
+        transform: scale(1.07);
+      }
+    }
+
+    /* ==============================
+       REVEAL CIRCLE (TRANSITION)
+    ============================== */
+    .reveal-circle {
+      position: fixed;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background: var(--crema);
+      z-index: 100;
+      pointer-events: none;
+      transform: scale(0);
+      will-change: transform;
+    }
+
+    /* ==============================
+       SCENE 2: THE LETTER
+    ============================== */
+    #scene2 {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      background: linear-gradient(145deg, #fdfbf7, #f5f0e8, #fdfbf7);
+      visibility: hidden;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    #scene2::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+    }
+
+    .letter-wrapper {
+      position: relative;
+      z-index: 1;
+      width: min(92%, 40rem);
+      max-height: 88dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: var(--dorado) transparent;
+      padding: clamp(0.4rem, 1vw, 0.8rem);
+    }
+
+    .letter-wrapper::-webkit-scrollbar {
+      width: 0.35rem;
+    }
+
+    .letter-wrapper::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .letter-wrapper::-webkit-scrollbar-thumb {
+      background: var(--dorado);
+      border-radius: 50rem;
+    }
+
+    .letter-card {
+      position: relative;
+      background-color: var(--crema);
+      background-image: url('textura_papel.png.jpg');
+      background-size: cover;
+      background-blend-mode: soft-light;
+      border: 2px solid var(--dorado);
+      outline: 1px solid var(--dorado);
+      outline-offset: 6px;
+      padding: clamp(1.5rem, 4vw, 3rem) clamp(1.2rem, 3.5vw, 2.5rem);
+      box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.15),
+        0 3px 10px rgba(0, 0, 0, 0.08),
+        inset 0 0 50px rgba(212, 175, 55, 0.04);
+      /* Glassmorphism hint */
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    /* Corner ornaments */
+    .letter-card::before,
+    .letter-card::after {
+      content: '❧';
+      position: absolute;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      color: var(--dorado);
+      opacity: 0.5;
+    }
+
+    .letter-card::before {
+      top: 0.5rem;
+      left: 0.8rem;
+    }
+
+    .letter-card::after {
+      bottom: 0.5rem;
+      right: 0.8rem;
+      transform: rotate(180deg);
+    }
+
+    /* Bottom-left and top-right ornament */
+    .ornament-tl,
+    .ornament-br {
+      position: absolute;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: var(--dorado);
+      opacity: 0.35;
+    }
+
+    .ornament-tl {
+      top: 0.5rem;
+      right: 0.8rem;
+      transform: scaleX(-1);
+    }
+
+    .ornament-br {
+      bottom: 0.5rem;
+      left: 0.8rem;
+      transform: scaleX(-1) rotate(180deg);
+    }
+
+    /* ==============================
+       HEART PHOTO (Scene 2) - SVG Inline
+    ============================== */
+    .heart-photo-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: clamp(1rem, 3vw, 1.8rem);
+      position: relative;
+    }
+
+    .heart-photo {
+      position: relative;
+      width: clamp(11rem, 35vw, 18rem);
+      cursor: pointer;
+    }
+
+    .heart-photo svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* ==============================
+       LETTER TYPOGRAPHY
+    ============================== */
+    .letter-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 5.5vw, 3.5rem);
+      color: var(--dorado);
+      text-align: center;
+      margin-bottom: clamp(0.2rem, 0.8vw, 0.5rem);
+      line-height: 1.3;
+    }
+
+    .letter-salutation {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      color: var(--rojo);
+      text-align: center;
+      margin-bottom: clamp(1rem, 2.5vw, 1.6rem);
+      line-height: 1.4;
+    }
+
+    .letter-body {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.88rem, 2vw, 1.08rem);
+      color: var(--gris);
+      line-height: 1.9;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .letter-body p {
+      margin-bottom: clamp(0.8rem, 2vw, 1.2rem);
+      text-indent: 1.5em;
+    }
+
+    .letter-body p:first-child {
+      text-indent: 0;
+    }
+
+    .letter-closing {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      color: var(--rojo);
+      text-align: right;
+      margin-top: clamp(0.8rem, 2.5vw, 1.5rem);
+      line-height: 1.4;
+    }
+
+    .letter-sign {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(0.85rem, 1.8vw, 1rem);
+      color: var(--dorado);
+      text-align: right;
+      margin-top: 0.3rem;
+    }
+
+    .letter-ps {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(0.78rem, 1.6vw, 0.9rem);
+      color: var(--rojo);
+      text-align: center;
+      margin-top: clamp(1rem, 2.5vw, 1.5rem);
+      opacity: 0.8;
+    }
+
+    .gold-divider {
+      width: 40%;
+      height: 1px;
+      margin: clamp(0.8rem, 2vw, 1.5rem) auto;
+      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+
+    /* ==============================
+       MUSIC FAB
+    ============================== */
+    .music-fab {
+      position: fixed;
+      bottom: clamp(1rem, 3dvh, 1.5rem);
+      right: clamp(1rem, 3vw, 1.5rem);
+      z-index: 10000;
+      width: clamp(2.5rem, 6vw, 3rem);
+      height: clamp(2.5rem, 6vw, 3rem);
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .music-fab:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .music-fab.playing {
+      animation: fabPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes fabPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 3px 12px rgba(214, 51, 77, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 3px 24px rgba(214, 51, 77, 0.45);
+      }
+    }
+
+    /* ==============================
+       CONFETTI HEARTS (photo tap)
+    ============================== */
+    .confetti-heart {
+      position: absolute;
+      font-size: 1.2rem;
+      pointer-events: none;
+      z-index: 100;
+      will-change: transform, opacity;
+    }
+
+    /* ==============================
+       RESPONSIVE
+    ============================== */
+    @media (max-width: 480px) {
+      .letter-body {
+        text-align: left;
+        line-height: 1.95;
+        font-size: clamp(0.9rem, 3.8vw, 1.05rem);
+      }
+
+      .letter-body p {
+        text-indent: 1em;
+      }
+
+      .letter-card {
+        outline-offset: 3px;
+      }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .question-text {
+        font-size: clamp(1rem, 3.5vw, 1.6rem);
+      }
+
+      .envelope {
+        width: clamp(10rem, 28vw, 14rem);
+        height: clamp(7rem, 19vw, 10rem);
+      }
+
+      .heart-btn svg {
+        width: clamp(4rem, 10vw, 6rem);
+        height: clamp(3.6rem, 9vw, 5.4rem);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==============================
+       SVG DEFS (Heart gradients)
+  ============================== -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#ff6b81" />
+        <stop offset="50%" style="stop-color:#d6334d" />
+        <stop offset="100%" style="stop-color:#b52a40" />
+      </linearGradient>
+      <linearGradient id="heartGradHover" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#ff8fa3" />
+        <stop offset="50%" style="stop-color:#e84060" />
+        <stop offset="100%" style="stop-color:#d6334d" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Petal Canvas (persistent, above everything decorative) -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- ==============================
+       SCENE 1: THE ENVELOPE
+  ============================== -->
+  <section id="scene1">
+    <div class="scene1-content">
+
+      <p class="question-text">
+        Esta invitación es para usted, mi Osita...<br>
+        ¿Quisiera ser mi San Valentín?
+      </p>
+
+      <!-- CSS 3D Envelope -->
+      <div class="envelope-wrapper">
+        <div class="envelope">
+          <div class="envelope-body"></div>
+          <div class="envelope-letter-peek"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">💌</div>
+        </div>
+      </div>
+
+      <!-- Heart Buttons -->
+      <div class="hearts-btn-group">
+        <button class="heart-btn" id="btnSi" aria-label="Sí, mi amor">
+          <svg viewBox="0 0 100 90">
+            <path class="heart-fill"
+              d="M50 85 C50 85, 5 55, 5 30 C5 12, 18 0, 35 0 C44 0, 50 7, 50 7 C50 7, 56 0, 65 0 C82 0, 95 12, 95 30 C95 55, 50 85, 50 85Z" />
+          </svg>
+          <span class="heart-btn-text">SÍ mi amor</span>
+        </button>
+
+        <button class="heart-btn" id="btnYes" aria-label="Yes my love">
+          <svg viewBox="0 0 100 90">
+            <path class="heart-fill"
+              d="M50 85 C50 85, 5 55, 5 30 C5 12, 18 0, 35 0 C44 0, 50 7, 50 7 C50 7, 56 0, 65 0 C82 0, 95 12, 95 30 C95 55, 50 85, 50 85Z" />
+          </svg>
+          <span class="heart-btn-text">Yes my love</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==============================
+       SCENE 2: THE LETTER
+  ============================== -->
+  <section id="scene2">
+    <div class="letter-wrapper">
+      <div class="letter-card">
+        <span class="ornament-tl">❧</span>
+        <span class="ornament-br">❧</span>
+
+        <div class="stagger-item heart-photo-container">
+          <div class="heart-photo" id="heartPhoto">
+            <svg viewBox="-10 -10 220 260" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Heart clip for the photo -->
+                <clipPath id="heartClip">
+                  <path
+                    d="M100 215 C100 215, 8 140, 8 70 C8 30, 35 5, 65 5 C80 5, 93 14, 100 28 C107 14, 120 5, 135 5 C165 5, 192 30, 192 70 C192 140, 100 215, 100 215Z" />
+                </clipPath>
+
+                <!-- Gold gradient for frame body -->
+                <linearGradient id="goldFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#c9a227" />
+                  <stop offset="25%" stop-color="#e8c860" />
+                  <stop offset="50%" stop-color="#f5e08a" />
+                  <stop offset="75%" stop-color="#d4af37" />
+                  <stop offset="100%" stop-color="#b8962e" />
+                </linearGradient>
+
+                <!-- Inner gold highlight gradient -->
+                <linearGradient id="goldHighlight" x1="0%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#fff5cc" stop-opacity="0.6" />
+                  <stop offset="50%" stop-color="#f5e08a" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#c9a227" stop-opacity="0" />
+                </linearGradient>
+
+                <!-- 3D depth shadow filter -->
+                <filter id="frameShadow" x="-15%" y="-10%" width="130%" height="130%">
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur" />
+                  <feOffset in="blur" dx="2" dy="5" result="offsetBlur" />
+                  <feFlood flood-color="rgba(80,50,10,0.45)" result="shadowColor" />
+                  <feComposite in="shadowColor" in2="offsetBlur" operator="in" result="shadow" />
+                  <feMerge>
+                    <feMergeNode in="shadow" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+
+                <!-- Specular metallic shine filter -->
+                <filter id="goldShine" x="-5%" y="-5%" width="110%" height="110%">
+                  <feSpecularLighting in="SourceAlpha" specularExponent="25" lighting-color="#fff5cc" surfaceScale="3"
+                    result="specular">
+                    <fePointLight x="60" y="40" z="120" />
+                  </feSpecularLighting>
+                  <feComposite in="specular" in2="SourceAlpha" operator="in" result="specOut" />
+                  <feComposite in="SourceGraphic" in2="specOut" operator="arithmetic" k1="0" k2="1" k3="0.4" k4="0"
+                    result="litGold" />
+                </filter>
+
+                <!-- Outer frame path (slightly larger) -->
+                <path id="heartFrameOuter"
+                  d="M100 222 C100 222, 2 143, 2 67 C2 25, 31 0, 63 0 C79 0, 93 10, 100 25 C107 10, 121 0, 137 0 C169 0, 198 25, 198 67 C198 143, 100 222, 100 222Z" />
+              </defs>
+
+              <!-- Layer 1: Drop shadow behind frame -->
+              <use href="#heartFrameOuter" fill="rgba(60,35,5,0.3)" filter="url(#frameShadow)"
+                transform="translate(1,2)" />
+
+              <!-- Layer 2: Gold frame body with 3D filter -->
+              <use href="#heartFrameOuter" fill="url(#goldFrameGrad)" filter="url(#goldShine)" />
+
+              <!-- Layer 3: Inner bevel highlight -->
+              <use href="#heartFrameOuter" fill="url(#goldHighlight)" opacity="0.5" />
+
+              <!-- Layer 4: The photo, clipped to smaller heart -->
+              <image href="foto_nosotros.jpg" x="8" y="5" width="184" height="210" clip-path="url(#heartClip)"
+                preserveAspectRatio="xMidYMin slice" />
+
+              <!-- Layer 5: Subtle inner shadow on photo edge -->
+              <path
+                d="M100 215 C100 215, 8 140, 8 70 C8 30, 35 5, 65 5 C80 5, 93 14, 100 28 C107 14, 120 5, 135 5 C165 5, 192 30, 192 70 C192 140, 100 215, 100 215Z"
+                fill="none" stroke="rgba(120,80,20,0.25)" stroke-width="1.5" />
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="stagger-item letter-heading">Feliz San Valentín</h2>
+        <div class="stagger-item gold-divider"></div>
+        <h3 class="stagger-item letter-salutation">Mi amada Osita,</h3>
+
+        <div class="stagger-item letter-body">
+          <p>Aunque la distancia nos separe, mi alma te busca en cada pensamiento. A través de estas líneas, deseo
+            confesar la inmensidad de este sentimiento, un amor tan profundo que roza la dulce obsesión. ¿Y cómo no
+            amarte con locura? Si cada vez que estamos juntos, mi mundo estalla de emoción.</p>
+          <p>Siento que habitamos nuestra propia película, una obra maestra donde tú y yo —protagonistas y guionistas—
+            escribimos cada escena con el corazón. En nuestra historia no existen los malos momentos, solo experiencias
+            de conocimiento.</p>
+          <p>Como buen nerd que se entrega a lo que le apasiona, he decidido dedicar mi vida a estudiarte, a comprender
+            cada matiz de tu ser. Porque tú, mi vida, eres mi materia favorita, mi única pasión y mi absoluta razón de
+            existir.</p>
+        </div>
+
+        <div class="stagger-item gold-divider"></div>
+        <p class="stagger-item letter-closing">Te amo.</p>
+        <p class="stagger-item letter-sign">Tuyamente, Tu amor ❤️</p>
+        <p class="stagger-item letter-ps">P.D: Toca nuestra foto... 💕</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Music FAB -->
+  <button class="music-fab" id="musicBtn" aria-label="Reproducir música" title="🎵 Música">🎵</button>
+  <audio id="bgMusic" loop preload="auto">
+    <source src="musica.mp3.wav" type="audio/wav">
+  </audio>
+
+  <script>
+    /* ====================================
+       PETAL RAIN (Canvas - Persistent)
+    ==================================== */
+    (function initPetals() {
+      const canvas = document.getElementById('petals-canvas');
+      const ctx = canvas.getContext('2d');
+      let petals = [];
+      const COUNT = window.innerWidth < 600 ? 15 : 28;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const petalColors = [
+        'rgba(255,154,158,0.55)',
+        'rgba(255,175,189,0.45)',
+        'rgba(255,195,160,0.4)',
+        'rgba(255,130,150,0.5)',
+        'rgba(255,200,200,0.35)'
+      ];
+
+      function createPetal() {
+        return {
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * canvas.height * 0.5,
+          size: Math.random() * 10 + 5,
+          speedY: Math.random() * 0.8 + 0.3,
+          speedX: (Math.random() - 0.5) * 0.4,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.02,
+          wobble: Math.random() * 2,
+          wobbleSpeed: Math.random() * 0.02 + 0.005,
+          color: petalColors[Math.floor(Math.random() * petalColors.length)],
+          phase: Math.random() * Math.PI * 2
+        };
+      }
+
+      for (let i = 0; i < COUNT; i++) {
+        const p = createPetal();
+        p.y = Math.random() * canvas.height;
+        petals.push(p);
+      }
+
+      function drawPetal(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        // Petal shape (like an elongated tear)
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size * 0.6, -p.size * 0.6, p.size * 0.5, p.size * 0.3, 0, p.size * 0.5);
+        ctx.bezierCurveTo(-p.size * 0.5, p.size * 0.3, -p.size * 0.6, -p.size * 0.6, 0, -p.size);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        petals.forEach((p, i) => {
+          p.y += p.speedY;
+          p.phase += p.wobbleSpeed;
+          p.x += p.speedX + Math.sin(p.phase) * p.wobble * 0.15;
+          p.rotation += p.rotSpeed;
+
+          if (p.y > canvas.height + 30) {
+            petals[i] = createPetal();
+          }
+          drawPetal(p);
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+
+    /* ====================================
+       SCENE 1 INTRO (GSAP)
+    ==================================== */
+    const introTL = gsap.timeline({ delay: 0.4 });
+    introTL
+      .to('.question-text', {
+        opacity: 1, y: 0, duration: 1.2, ease: 'power3.out'
+      })
+      .to('.envelope-wrapper', {
+        opacity: 1, y: 0, duration: 1, ease: 'power3.out'
+      }, '-=0.6')
+      .to('.hearts-btn-group', {
+        opacity: 1, y: 0, duration: 1, ease: 'back.out(1.4)'
+      }, '-=0.4');
+
+
+    /* ====================================
+       TRANSITION: Envelope Open → Zoom
+    ==================================== */
+    let transitioned = false;
+
+    function handleTransition(e) {
+      if (transitioned) return;
+      transitioned = true;
+
+      const cx = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : window.innerWidth / 2);
+      const cy = e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : window.innerHeight / 2);
+
+      // Try playing music
+      const music = document.getElementById('bgMusic');
+      if (music.paused) {
+        music.volume = 0.35;
+        music.play().catch(() => { });
+        document.getElementById('musicBtn').classList.add('playing');
+        document.getElementById('musicBtn').textContent = '🔊';
+      }
+
+      // Disable buttons
+      document.getElementById('btnSi').disabled = true;
+      document.getElementById('btnYes').disabled = true;
+
+      // Master timeline
+      const tl = gsap.timeline();
+
+      // 1: Button micro-bounce
+      tl.to(e.currentTarget, {
+        scale: 0.88, duration: 0.12, ease: 'power2.in',
+        yoyo: true, repeat: 1
+      });
+
+      // 2: Open the envelope flap
+      tl.to('.envelope-flap', {
+        rotateX: 180,
+        duration: 0.8,
+        ease: 'power2.inOut'
+      }, '+=0.1');
+
+      // 3: Slide the letter up out of envelope
+      tl.to('.envelope-letter-peek', {
+        y: '-120%',
+        duration: 0.7,
+        ease: 'power2.out'
+      }, '-=0.3');
+
+      // 4: Fade the wax seal
+      tl.to('.wax-seal', {
+        opacity: 0, scale: 0.5, duration: 0.4, ease: 'power2.in'
+      }, '-=0.6');
+
+      // 5: Create reveal circle and ZOOM
+      tl.add(() => {
+        const circle = document.createElement('div');
+        circle.className = 'reveal-circle';
+        circle.style.left = (cx - 8) + 'px';
+        circle.style.top = (cy - 8) + 'px';
+        document.body.appendChild(circle);
+
+        const maxDist = Math.max(
+          Math.hypot(cx, cy),
+          Math.hypot(window.innerWidth - cx, cy),
+          Math.hypot(cx, window.innerHeight - cy),
+          Math.hypot(window.innerWidth - cx, window.innerHeight - cy)
+        );
+        const scaleFactor = Math.ceil(maxDist / 8) * 2 + 10;
+
+        const zoomTL = gsap.timeline();
+
+        zoomTL.to(circle, {
+          scale: scaleFactor,
+          duration: 1.6,
+          ease: 'expo.inOut',
+          onComplete: () => {
+            // Hide scene 1
+            gsap.set('#scene1', { visibility: 'hidden', display: 'none' });
+            // Show scene 2
+            gsap.set('#scene2', { visibility: 'visible', opacity: 1 });
+
+            // Stagger in letter content
+            gsap.to('.stagger-item', {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              stagger: 0.12,
+              ease: 'power2.out',
+              delay: 0.15
+            });
+
+            // Fade out circle
+            gsap.to(circle, {
+              opacity: 0,
+              duration: 0.5,
+              delay: 0.3,
+              onComplete: () => circle.remove()
+            });
+          }
+        });
+      }, '+=0.2');
+    }
+
+    // Click listeners
+    document.getElementById('btnSi').addEventListener('click', handleTransition);
+    document.getElementById('btnYes').addEventListener('click', handleTransition);
+
+    // Prevent double-fire on touch devices
+    ['btnSi', 'btnYes'].forEach(id => {
+      document.getElementById(id).addEventListener('touchend', function (e) {
+        e.preventDefault();
+        handleTransition(e);
+      });
+    });
+
+
+    /* ====================================
+       CONFETTI HEARTS on Photo Tap
+    ==================================== */
+    document.getElementById('heartPhoto')?.addEventListener('click', function (e) {
+      const rect = this.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+      const emojis = ['❤️', '💕', '💖', '💗', '✨', '🌹', '💘', '💝'];
+
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = originX + 'px';
+        el.style.top = originY + 'px';
+        el.style.fontSize = (0.8 + Math.random() * 0.8) + 'rem';
+        document.body.appendChild(el);
+
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.5;
+        const dist = 60 + Math.random() * 80;
+
+        gsap.to(el, {
+          x: Math.cos(angle) * dist,
+          y: Math.sin(angle) * dist - 30 - Math.random() * 40,
+          opacity: 0,
+          scale: 1.5 + Math.random(),
+          rotation: (Math.random() - 0.5) * 180,
+          duration: 1 + Math.random() * 0.6,
+          ease: 'power2.out',
+          onComplete: () => el.remove()
+        });
+      }
+    });
+
+
+    /* ====================================
+       MUSIC TOGGLE
+    ==================================== */
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+
+    musicBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.volume = 0.35;
+        bgMusic.play().catch(() => { });
+        musicBtn.textContent = '🔊';
+        musicBtn.classList.add('playing');
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = '🎵';
+        musicBtn.classList.remove('playing');
+      }
+    });
+  </script>
+</body>
+
+</html>
